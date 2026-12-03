@@ -1,7 +1,8 @@
 
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL =
+    import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
 const api = axios.create({
     baseURL: API_BASE_URL,
@@ -11,14 +12,13 @@ const api = axios.create({
     }
 });
 
-// Automatically attach a CSRF token to requests that modify data
+// Automatically attach a CSRF token to protected requests
 api.interceptors.request.use(async (config) => {
     const method = (config.method || "get").toLowerCase();
 
     const protectedMethods = ["post", "put", "patch", "delete"];
 
     if (protectedMethods.includes(method)) {
-        // Fetch a fresh token using the session cookie
         const response = await axios.get(
             `${API_BASE_URL}/auth/csrf`,
             {
