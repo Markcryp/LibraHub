@@ -1,0 +1,361 @@
+
+/* =========================================
+   PERSONAL LIBRARY - BORROWINGS
+   Modern SaaS-inspired design
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --borrow-primary: #4f46e5;
+    --borrow-primary-dark: #4338ca;
+    --borrow-navy: #172554;
+    --borrow-background: #f8fafc;
+    --borrow-surface: #ffffff;
+    --borrow-text: #172033;
+    --borrow-muted: #64748b;
+    --borrow-border: #e2e8f0;
+}
+
+/* Main layout */
+
+.borrowings-layout {
+    min-height: 100vh;
+    background: var(--borrow-background);
+    color: var(--borrow-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* Header */
+
+.borrowings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 23px 5%;
+    background: var(--borrow-navy);
+    color: white;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.12);
+}
+
+.borrowings-header h2 {
+    margin: 0 0 6px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.borrowings-header p {
+    margin: 0;
+    color: #c7d2fe;
+    font-size: 13px;
+}
+
+.borrowings-header button {
+    padding: 11px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 9px;
+    background: var(--borrow-primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.borrowings-header button:hover {
+    background: var(--borrow-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Main content */
+
+.borrowings-main {
+    width: 100%;
+    max-width: 1350px;
+    margin: auto;
+    padding: 38px 28px;
+}
+
+/* Intro */
+
+.borrowings-intro {
+    margin-bottom: 28px;
+}
+
+.borrowings-intro h1 {
+    margin: 0 0 9px;
+    color: var(--borrow-navy);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.borrowings-intro p {
+    margin: 0;
+    color: var(--borrow-muted);
+    font-size: 14px;
+}
+
+/* Borrowings list */
+
+.borrowings-list {
+    padding: 30px;
+    border: 1px solid var(--borrow-border);
+    border-radius: 16px;
+    background: var(--borrow-surface);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+}
+
+.borrowings-list h2 {
+    margin: 0 0 24px;
+    color: var(--borrow-navy);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+/* Table */
+
+.borrowings-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--borrow-border);
+    border-radius: 11px;
+}
+
+.borrowings-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.borrowings-table th,
+.borrowings-table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--borrow-border);
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.borrowings-table th {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.borrowings-table td {
+    color: #475569;
+}
+
+.borrowings-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.borrowings-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.borrowings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status badges */
+
+.borrowing-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: capitalize;
+    letter-spacing: 0.2px;
+}
+
+.borrowing-status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.borrowing-status.overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.borrowing-status.returned {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+/* Due dates */
+
+.overdue-date {
+    color: #dc2626;
+    font-weight: 800;
+}
+
+.borrowings-table td:has(.overdue-date) {
+    background: #fffafa;
+}
+
+/* Return button */
+
+.return-book-button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--borrow-primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.return-book-button:hover:not(:disabled) {
+    background: var(--borrow-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.18);
+}
+
+.return-book-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.returned-label {
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Empty state */
+
+.borrowings-empty {
+    padding: 55px 20px;
+    color: var(--borrow-muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+.borrowings-empty button {
+    padding: 12px 20px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 9px;
+    background: var(--borrow-primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.borrowings-empty button:hover {
+    background: var(--borrow-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Messages */
+
+.borrowings-error,
+.borrowings-success {
+    padding: 14px 17px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.borrowings-error {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.borrowings-success {
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+/* Loading */
+
+.borrowings-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--borrow-background);
+    color: var(--borrow-primary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Accessibility */
+
+.borrowings-layout button:focus-visible {
+    outline: 3px solid rgba(79, 70, 229, 0.35);
+    outline-offset: 3px;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+    .borrowings-main {
+        padding: 28px 20px;
+    }
+
+    .borrowings-list {
+        padding: 23px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .borrowings-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .borrowings-header h2 {
+        font-size: 21px;
+    }
+
+    .borrowings-main {
+        padding: 24px 14px;
+    }
+
+    .borrowings-intro h1 {
+        font-size: 25px;
+    }
+
+    .borrowings-list {
+        padding: 20px 13px;
+        border-radius: 13px;
+    }
+
+    .borrowings-list h2 {
+        font-size: 19px;
+    }
+
+    .borrowings-table {
+        min-width: 800px;
+    }
+
+    .borrowings-table th,
+    .borrowings-table td {
+        padding: 12px;
+    }
+}

@@ -1,0 +1,52 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Flask instance files
+instance/
+
+# Node dependencies
+node_modules/
+
+# Frontend production builds
+dist/
+build/
+
+# Logs
+*.log
+
+# Authentication cookies and credentials
+cookies.txt
+cookies/
+*.pem
+*.key
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
