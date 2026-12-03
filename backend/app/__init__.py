@@ -24,12 +24,13 @@ def create_app():
     )
 
     app.config.update(
-        SESSION_COOKIE_HTTPONLY=True,
-        SESSION_COOKIE_SECURE=secure_cookie,
-        SESSION_COOKIE_SAMESITE="None",
-        PERMANENT_SESSION_LIFETIME=timedelta(days=7),
-        WTF_CSRF_HEADERS=["X-CSRFToken"],
-    )
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_SAMESITE="None",
+    PERMANENT_SESSION_LIFETIME=timedelta(days=7),
+    WTF_CSRF_HEADERS=["X-CSRFToken"],
+    WTF_CSRF_SSL_STRICT=False,
+)
 
     db.init_app(app)
     migrate.init_app(app, db)
