@@ -2,7 +2,7 @@
 import os
 from datetime import timedelta
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request, session
 from flask_cors import CORS
 from flask_wtf.csrf import CSRFError
 
@@ -29,12 +29,12 @@ def create_app():
         WTF_CSRF_SSL_STRICT=False,
     )
 
-    # Initialize database and security extensions
+    # Initialize extensions
     db.init_app(app)
     migrate.init_app(app, db)
     csrf.init_app(app)
 
-    # Configure frontend CORS access
+    # Configure CORS
     CORS(
         app,
         supports_credentials=True,
@@ -60,12 +60,14 @@ def create_app():
     app.register_blueprint(books_bp)
     app.register_blueprint(borrowings_bp)
 
-    # Log the exact reason for CSRF validation failures
+    # Diagnose CSRF and session-cookie failures
     @app.errorhandler(CSRFError)
     def handle_csrf_error(error):
         app.logger.warning(
-            "CSRF validation failed: %s",
-            error.description
+            "CSRF validation failed: %s | Cookies received: %s | Session keys: %s",
+            error.description,
+            list(request.cookies.keys()),
+            list(session.keys())
         )
 
         return jsonify({
