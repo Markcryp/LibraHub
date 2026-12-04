@@ -2,8 +2,9 @@
 import os
 from datetime import timedelta
 
-from flask import Flask
+from flask import Flask, jsonify
 from flask_cors import CORS
+from flask_wtf.csrf import CSRFError
 
 from config import Config
 from app.extensions import db, migrate, csrf
@@ -19,23 +20,21 @@ def create_app():
         "http://localhost:5173"
     ).rstrip("/")
 
-    secure_cookie = (
-        os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true"
+    app.config.update(
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SECURE=True,
+        SESSION_COOKIE_SAMESITE="None",
+        PERMANENT_SESSION_LIFETIME=timedelta(days=7),
+        WTF_CSRF_HEADERS=["X-CSRFToken"],
+        WTF_CSRF_SSL_STRICT=False,
     )
 
-    app.config.update(
-    SESSION_COOKIE_HTTPONLY=True,
-    SESSION_COOKIE_SECURE=True,
-    SESSION_COOKIE_SAMESITE="None",
-    PERMANENT_SESSION_LIFETIME=timedelta(days=7),
-    WTF_CSRF_HEADERS=["X-CSRFToken"],
-    WTF_CSRF_SSL_STRICT=False,
-)
-
+    # Initialize database and security extensions
     db.init_app(app)
     migrate.init_app(app, db)
     csrf.init_app(app)
 
+    # Configure frontend CORS access
     CORS(
         app,
         supports_credentials=True,
@@ -47,8 +46,10 @@ def create_app():
         }
     )
 
+    # Register models
     from app.models import User, Book, Borrowing
 
+    # Register routes
     from app.routes.health import health_bp
     from app.routes.auth import auth_bp
     from app.routes.books import books_bp
@@ -58,5 +59,18 @@ def create_app():
     app.register_blueprint(auth_bp)
     app.register_blueprint(books_bp)
     app.register_blueprint(borrowings_bp)
+
+    # Log the exact reason for CSRF validation failures
+    @app.errorhandler(CSRFError)
+    def handle_csrf_error(error):
+        app.logger.warning(
+            "CSRF validation failed: %s",
+            error.description
+        )
+
+        return jsonify({
+            "error": "CSRF validation failed",
+            "details": error.description
+        }), 400
 
     return app
